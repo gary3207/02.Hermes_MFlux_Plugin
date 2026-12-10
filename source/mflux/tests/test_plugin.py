@@ -138,6 +138,14 @@ class Edit(Base):
         r = self.p.generate("x", image_url=self.photo((517, 301)))
         self.assertEqual(r["size"], "512x288")
 
+    def test_phone_photo_with_exif_rotation_keeps_portrait_shape(self):
+        path = self.tmp / "phone.jpg"
+        exif = Image.Exif()
+        exif[274] = 6  # stored 4000x3000, displayed rotated to portrait
+        Image.new("RGB", (4000, 3000)).save(path, exif=exif)
+        r = self.p.generate("x", image_url=str(path))
+        self.assertEqual((r["size"], r["aspect_ratio"]), ("880x1168", "portrait"))
+
     def test_edit_model_switch_and_file_url_and_reference(self):
         self.cfg["edit_model"] = "fibo2-edit-turbo"
         r = self.p.generate("x", reference_image_urls=["file://" + self.photo((640, 480))])

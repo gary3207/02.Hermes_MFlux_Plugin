@@ -61,11 +61,13 @@ def _ready(m: dict, cfg: dict) -> bool:
 
 def _edit_size(src: str, cap: int) -> Optional[tuple]:
     """Source size scaled down to at most `cap` pixels, multiples of 16; None = let mflux use the source size.
-    shortcut: EXIF rotation is ignored, upgrade if phone photos come out sideways."""
+    EXIF orientation is honoured because mflux rotates the source itself, so a wrong shape would stretch the result."""
     try:
         from PIL import Image
         with Image.open(src) as im:
             w, h = im.size
+            if im.getexif().get(274, 1) in (5, 6, 7, 8):  # stored rotated by 90 degrees
+                w, h = h, w
     except Exception:
         return None
     k = min(1.0, (cap / (w * h)) ** 0.5)
@@ -136,6 +138,8 @@ class MFluxProvider(ImageGenProvider):
                    f"--prompt={prompt}", "--output-dir", tmp]
         else:
             size = _edit_size(src, int(cfg["max_edit_pixels"])) if src else SIZES[aspect]
+            if src and size:  # report the shape the edit really has
+                aspect = "landscape" if size[0] > size[1] else "portrait" if size[0] < size[1] else "square"
             cwd = None
             cmd = [str(Path(cfg["bin_dir"]).expanduser() / m["cmd"]), "--model", m["model"], f"--prompt={prompt}",
                    "--steps", str(m["steps"]), "--seed", str(seed), "--output", str(out)]

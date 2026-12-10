@@ -58,6 +58,9 @@ hermes config set image_gen.mflux.ming_python /path/to/ming-venv/bin/python
 
 Until `image_gen.provider` is set, Hermes hides the `image_generate` tool.
 
+**Updating the plugin files:** the running Hermes keeps the code it loaded. After copying new files, run
+`hermes plugins disable image_gen/mflux && hermes plugins enable image_gen/mflux` (or `hermes gateway restart`).
+
 ## Using it
 
 - *"Draw a red fox reading in a cozy library, landscape."* → text-to-image.
@@ -86,7 +89,7 @@ A model is chosen by configuration, not per request: Hermes' `image_generate` to
 ## Limits
 
 - Only three aspect ratios (landscape, square, portrait); Ming is always square.
-- One source image per edit. EXIF rotation of the source is ignored.
+- One source image per edit. The source's EXIF rotation (phone photos) is honoured.
 - Sources must be local files. `http(s)` URLs are rejected.
 - Runs one process per request and does not queue; two requests at once load two models.
 

@@ -58,6 +58,9 @@ hermes config set image_gen.mflux.ming_python /path/to/ming-venv/bin/python
 
 `image_gen.provider`를 지정하기 전에는 Hermes가 `image_generate` 도구를 숨깁니다.
 
+**플러그인 파일을 갱신할 때:** 실행 중인 Hermes는 처음 읽은 코드를 계속 씁니다. 새 파일을 복사한 뒤
+`hermes plugins disable image_gen/mflux && hermes plugins enable image_gen/mflux`(또는 `hermes gateway restart`)를 실행하세요.
+
 ## 사용
 
 - *"아늑한 도서관에서 책 읽는 붉은 여우를 가로로 그려 줘."* → 텍스트→이미지
@@ -86,7 +89,7 @@ hermes config set image_gen.mflux.edit_model fibo2-edit-turbo  # 편집
 ## 한계
 
 - 비율은 3종류(가로·정사각·세로)만 가능하고, Ming은 항상 정사각형입니다.
-- 편집 원본은 1장만, EXIF 회전은 무시합니다.
+- 편집 원본은 1장만 가능합니다. 휴대폰 사진의 EXIF 회전은 반영합니다.
 - 원본은 로컬 파일만 가능합니다. `http(s)` URL은 거부합니다.
 - 요청마다 프로세스 하나를 실행하고 대기열은 없습니다. 동시에 두 요청이 오면 모델 두 개가 올라갑니다.
 
