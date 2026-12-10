@@ -1,0 +1,7 @@
+name: mflux
+version: 0.1.0
+description: Local text-to-image and image editing for Hermes' image_generate tool, using mflux (Z-Image-Turbo, Qwen-Image, Qwen-Image-Edit, Fibo Edit) and Ming 0.2 on Apple silicon. No cloud calls.
+author: gary3207
+license: MIT
+kind: backend
+tags: [image, mflux, local, mlx]
